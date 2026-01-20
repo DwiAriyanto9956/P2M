@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEW PROJECT - DASHBOARD</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="bg-overlay"></div>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-chart-bar"></i>
+                <h1>NEW PROJECT</h1>
+            </div>
+            <div class="header-actions">
+                <div class="time-info">
+                    <div class="current-time" id="current-time">00:00:00</div>
+                    <div class="current-date" id="current-date">Senin, 1 Januari 2024</div>
+                </div>
+                <button id="bg-settings-toggle" class="btn-icon" title="Pengaturan Background">
+                    <i class="fas fa-palette"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Panel Shift -->
+        <section class="shift-panels-section">
+            <h2 class="section-title">PILIH SHIFT</h2>
+            <div class="shift-panels">
+                <div class="shift-panel active" data-shift="all">
+                    <div class="panel-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Semua Shift</h3>
+                    <div class="panel-count">0</div>
+                    <div class="panel-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Wait</span>
+                            <span class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Live</span>
+                            <span class="stat-value active">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shift-panel" data-shift="SHIFT MALAM">
+                    <div class="panel-icon"><i class="fas fa-moon"></i></div>
+                    <h3>Shift Malam</h3>
+                    <div class="panel-count">0</div>
+                    <div class="panel-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Wait</span>
+                            <span class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Live</span>
+                            <span class="stat-value active">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shift-panel" data-shift="SHIFT PAGI">
+                    <div class="panel-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Shift Pagi</h3>
+                    <div class="panel-count">0</div>
+                    <div class="panel-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Wait</span>
+                            <span class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Live</span>
+                            <span class="stat-value active">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shift-panel" data-shift="SHIFT SORE">
+                    <div class="panel-icon"><i class="fas fa-cloud-sun"></i></div>
+                    <h3>Shift Sore</h3>
+                    <div class="panel-count">0</div>
+                    <div class="panel-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Wait</span>
+                            <span class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Live</span>
+                            <span class="stat-value active">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Controls -->
+        <section class="filter-section">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Cari nama pasaran...">
+                </div>
+                <div class="filter-group">
+                    <label for="status-filter">Status:</label>
+                    <select id="status-filter">
+                        <option value="all">Semua Status</option>
+                        <option value="waiting">Menunggu</option>
+                        <option value="active">Aktif</option>
+                        <option value="closed">Selesai</option>
+                    </select>
+                </div>
+                <button id="refresh-btn" class="btn-refresh">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            <div class="current-shift-info">
+                <span class="info-label">Shift Display:</span>
+                <span class="info-value" id="current-shift-display">Semua Shift</span>
+            </div>
+        </section>
+
+        <!-- Data Table -->
+        <section class="data-section">
+            <div class="table-header">
+                <h3 id="table-title">DATA PASARAN TOGEL</h3>
+                <div class="table-info">
+                    <span id="showing-count">0</span> dari <span id="total-items">0</span> data
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="lottery-table">
+                    <thead>
+                        <tr>
+                            <th width="50">No</th>
+                            <th width="200">Nama Pasaran</th>
+                            <th width="120">Bet Close</th>
+                            <th width="120">Result</th>
+                            <th width="100">Status</th>
+                            <th width="150">Waktu Sisa</th>
+                            <th width="150">Link Resmi</th>
+                            <th width="150">Link Acuan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- JS injected -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; <span id="current-year">2024</span> Dashboard Monitoring. Auto-refresh @15s.</p>
+            <div class="footer-stats">
+                <span>Aktif: <span id="active-connections">0</span></span>
+                <span>Update: <span id="last-updated-time">-</span></span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Background Settings Panel -->
+    <div class="bg-settings-panel" id="bg-panel">
+        <div class="bg-panel-header">
+            <h3><i class="fas fa-palette"></i> Background Settings</h3>
+            <button id="close-bg-panel" class="btn-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="bg-panel-content">
+            <div class="bg-section">
+                <h4>Preset Gradien</h4>
+                <div class="bg-presets">
+                    <div class="bg-preset active" data-bg="default" style="background: #0f172a;"></div>
+                    <div class="bg-preset" data-bg="gradient-1"
+                        style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);"></div>
+                    <div class="bg-preset" data-bg="gradient-2"
+                        style="background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);"></div>
+                    <div class="bg-preset" data-bg="gradient-3"
+                        style="background: linear-gradient(135deg, #4c1d95 0%, #1e1b4b 100%);"></div>
+                    <div class="bg-preset" data-bg="gradient-4"
+                        style="background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);"></div>
+                    <div class="bg-preset" data-bg="gradient-5"
+                        style="background: linear-gradient(135deg, #701a75 0%, #4a044e 100%);"></div>
+                </div>
+            </div>
+            <div class="bg-section">
+                <h4>URL Gambar</h4>
+                <div class="bg-input-group">
+                    <input type="text" id="bg-url-input" placeholder="https://image-link.com/bg.jpg">
+                    <button id="apply-bg-url">Apply</button>
+                </div>
+            </div>
+            <div class="bg-section">
+                <h4>Overlay Gelap</h4>
+                <input type="range" id="bg-opacity" min="0" max="100" value="50">
+            </div>
+            <button id="reset-bg" class="btn-reset-bg">Reset Default</button>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
